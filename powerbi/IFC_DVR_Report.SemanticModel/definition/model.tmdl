@@ -1,0 +1,693 @@
+model Model
+	culture: en-GB
+	dataAccessOptions
+		legacyRedirects: true
+		returnErrorValuesAsNull: true
+
+	table DVR_Dim_Date
+		lineageTag: dim-date
+
+		column Date
+			dataType: dateTime
+			formatString: dd/MM/yyyy
+			lineageTag: dim-date-date
+			sourceColumn: Date
+
+		column DateKey
+			dataType: int64
+			lineageTag: dim-date-datekey
+			sourceColumn: DateKey
+
+		column Year
+			dataType: int64
+			lineageTag: dim-date-year
+			sourceColumn: Year
+
+		column Quarter
+			dataType: int64
+			lineageTag: dim-date-quarter
+			sourceColumn: Quarter
+
+		column QuarterLabel
+			dataType: string
+			lineageTag: dim-date-quarterlabel
+			sourceColumn: QuarterLabel
+
+		column Month
+			dataType: int64
+			lineageTag: dim-date-month
+			sourceColumn: Month
+
+		column MonthName
+			dataType: string
+			lineageTag: dim-date-monthname
+			sourceColumn: MonthName
+
+		column MonthShort
+			dataType: string
+			lineageTag: dim-date-monththort
+			sourceColumn: MonthShort
+
+		column WeekOfYear
+			dataType: int64
+			lineageTag: dim-date-weekofyear
+			sourceColumn: WeekOfYear
+
+		column YearMonth
+			dataType: string
+			lineageTag: dim-date-yearmonth
+			sourceColumn: YearMonth
+
+		column YearWeek
+			dataType: string
+			lineageTag: dim-date-yearweek
+			sourceColumn: YearWeek
+
+		column YearQuarter
+			dataType: string
+			lineageTag: dim-date-yearquarter
+			sourceColumn: YearQuarter
+
+		column IsWeekend
+			dataType: boolean
+			lineageTag: dim-date-isweekend
+			sourceColumn: IsWeekend
+
+	table DVR_Dim_File
+		lineageTag: dim-file
+
+		column Source_File
+			dataType: string
+			lineageTag: dim-file-sourcefile
+			sourceColumn: Source_File
+
+		column File_DisplayName
+			dataType: string
+			lineageTag: dim-file-displayname
+			sourceColumn: File_DisplayName
+
+		column Version
+			dataType: string
+			lineageTag: dim-file-version
+			sourceColumn: Version
+
+		column LastModifiedBy
+			dataType: string
+			lineageTag: dim-file-lastmodby
+			sourceColumn: LastModifiedBy
+
+		column FileUpdateTime
+			dataType: string
+			lineageTag: dim-file-updatetime
+			sourceColumn: FileUpdateTime
+
+		column FileSizeBytes
+			dataType: int64
+			lineageTag: dim-file-filesize
+			sourceColumn: FileSizeBytes
+
+		column Discipline_Code
+			dataType: string
+			lineageTag: dim-file-discipline
+			sourceColumn: Discipline_Code
+
+		column L1_Code
+			dataType: string
+			lineageTag: dim-file-l1
+			sourceColumn: L1_Code
+
+		column IFC_Schema
+			dataType: string
+			lineageTag: dim-file-ifcschema
+			sourceColumn: IFC_Schema
+
+		column Overall_Compliance_Pct
+			dataType: double
+			formatString: 0.0\%
+			lineageTag: dim-file-compliance
+			sourceColumn: Overall_Compliance_Pct
+
+		column Total_Failures
+			dataType: int64
+			lineageTag: dim-file-failures
+			sourceColumn: Total_Failures
+
+		column RAG_Status
+			dataType: string
+			lineageTag: dim-file-rag
+			sourceColumn: RAG_Status
+
+	table DVR_Dim_Element
+		lineageTag: dim-element
+
+		column ElementKey
+			dataType: string
+			lineageTag: dim-el-key
+			sourceColumn: ElementKey
+
+		column Source_File
+			dataType: string
+			lineageTag: dim-el-file
+			sourceColumn: Source_File
+
+		column GlobalId
+			dataType: string
+			lineageTag: dim-el-guid
+			sourceColumn: GlobalId
+
+		column Element_Name
+			dataType: string
+			lineageTag: dim-el-name
+			sourceColumn: Element_Name
+
+		column Class
+			dataType: string
+			lineageTag: dim-el-class
+			sourceColumn: Class
+
+		column Tag
+			dataType: string
+			lineageTag: dim-el-tag
+			sourceColumn: Tag
+
+		column StoreyName
+			dataType: string
+			lineageTag: dim-el-storey
+			sourceColumn: StoreyName
+
+		column FacilityName
+			dataType: string
+			lineageTag: dim-el-facility
+			sourceColumn: FacilityName
+
+		column SiteName
+			dataType: string
+			lineageTag: dim-el-site
+			sourceColumn: SiteName
+
+		column ProjectName
+			dataType: string
+			lineageTag: dim-el-project
+			sourceColumn: ProjectName
+
+		column Layers
+			dataType: string
+			lineageTag: dim-el-layers
+			sourceColumn: Layers
+
+		column ClassificationSummary
+			dataType: string
+			lineageTag: dim-el-uniclass
+			sourceColumn: ClassificationSummary
+
+		column X
+			dataType: string
+			lineageTag: dim-el-x
+			sourceColumn: X
+
+		column Y
+			dataType: string
+			lineageTag: dim-el-y
+			sourceColumn: Y
+
+		column Z
+			dataType: string
+			lineageTag: dim-el-z
+			sourceColumn: Z
+
+	table DVR_Dim_Rule
+		lineageTag: dim-rule
+
+		column RuleId
+			dataType: string
+			lineageTag: dim-rule-id
+			sourceColumn: RuleId
+
+		column RuleName
+			dataType: string
+			lineageTag: dim-rule-name
+			sourceColumn: RuleName
+
+		column Category
+			dataType: string
+			lineageTag: dim-rule-category
+			sourceColumn: Category
+
+		column Severity
+			dataType: string
+			lineageTag: dim-rule-severity
+			sourceColumn: Severity
+
+		column Description
+			dataType: string
+			lineageTag: dim-rule-desc
+			sourceColumn: Description
+
+		column Expected
+			dataType: string
+			lineageTag: dim-rule-expected
+			sourceColumn: Expected
+
+		column Remediation
+			dataType: string
+			lineageTag: dim-rule-remediation
+			sourceColumn: Remediation
+
+		column Enabled
+			dataType: boolean
+			lineageTag: dim-rule-enabled
+			sourceColumn: Enabled
+
+		column Category_Sort
+			dataType: int64
+			lineageTag: dim-rule-catsort
+			sourceColumn: Category_Sort
+
+		column Severity_Sort
+			dataType: int64
+			lineageTag: dim-rule-sevsort
+			sourceColumn: Severity_Sort
+
+	table DVR_Fact_RuleResult
+		lineageTag: fact-result
+
+		column Run_Id
+			dataType: string
+			lineageTag: fact-r-runid
+			sourceColumn: Run_Id
+
+		column Run_Timestamp
+			dataType: dateTime
+			formatString: dd/MM/yyyy HH:mm
+			lineageTag: fact-r-ts
+			sourceColumn: Run_Timestamp
+
+		column Source_File
+			dataType: string
+			lineageTag: fact-r-file
+			sourceColumn: Source_File
+
+		column ElementKey
+			dataType: string
+			lineageTag: fact-r-elkey
+			sourceColumn: ElementKey
+
+		column GlobalId
+			dataType: string
+			lineageTag: fact-r-guid
+			sourceColumn: GlobalId
+
+		column Class
+			dataType: string
+			lineageTag: fact-r-class
+			sourceColumn: Class
+
+		column RuleId
+			dataType: string
+			lineageTag: fact-r-ruleid
+			sourceColumn: RuleId
+
+		column Result
+			dataType: string
+			lineageTag: fact-r-result
+			sourceColumn: Result
+
+		column Score
+			dataType: int64
+			lineageTag: fact-r-score
+			sourceColumn: Score
+
+		column ActualValue
+			dataType: string
+			lineageTag: fact-r-actual
+			sourceColumn: ActualValue
+
+		column ExpectedValue
+			dataType: string
+			lineageTag: fact-r-expected
+			sourceColumn: ExpectedValue
+
+		column Details
+			dataType: string
+			lineageTag: fact-r-details
+			sourceColumn: Details
+
+	table DVR_Fact_FileScore
+		lineageTag: fact-score
+
+		column Source_File
+			dataType: string
+			lineageTag: fact-s-file
+			sourceColumn: Source_File
+
+		column Category
+			dataType: string
+			lineageTag: fact-s-category
+			sourceColumn: Category
+
+		column Rules_Applied
+			dataType: int64
+			lineageTag: fact-s-applied
+			sourceColumn: Rules_Applied
+
+		column Rules_Passed
+			dataType: int64
+			lineageTag: fact-s-passed
+			sourceColumn: Rules_Passed
+
+		column Rules_Failed
+			dataType: int64
+			lineageTag: fact-s-failed
+			sourceColumn: Rules_Failed
+
+		column Score_Pct
+			dataType: double
+			formatString: 0.0\%
+			lineageTag: fact-s-pct
+			sourceColumn: Score_Pct
+
+		column RAG
+			dataType: string
+			lineageTag: fact-s-rag
+			sourceColumn: RAG
+
+		column As_Of
+			dataType: dateTime
+			formatString: dd/MM/yyyy HH:mm
+			lineageTag: fact-s-asof
+			sourceColumn: As_Of
+
+	table DVR_Fact_Snapshot_Weekly
+		lineageTag: fact-snap
+
+		column Snapshot_YearWeek
+			dataType: string
+			lineageTag: fact-sn-yearweek
+			sourceColumn: Snapshot_YearWeek
+
+		column Snapshot_Date
+			dataType: dateTime
+			formatString: dd/MM/yyyy
+			lineageTag: fact-sn-date
+			sourceColumn: Snapshot_Date
+
+		column Snapshot_Year
+			dataType: int64
+			lineageTag: fact-sn-year
+			sourceColumn: Snapshot_Year
+
+		column Snapshot_Week
+			dataType: int64
+			lineageTag: fact-sn-week
+			sourceColumn: Snapshot_Week
+
+		column Source_File
+			dataType: string
+			lineageTag: fact-sn-file
+			sourceColumn: Source_File
+
+		column Category
+			dataType: string
+			lineageTag: fact-sn-cat
+			sourceColumn: Category
+
+		column Rules_Applied
+			dataType: int64
+			lineageTag: fact-sn-applied
+			sourceColumn: Rules_Applied
+
+		column Rules_Passed
+			dataType: int64
+			lineageTag: fact-sn-passed
+			sourceColumn: Rules_Passed
+
+		column Rules_Failed
+			dataType: int64
+			lineageTag: fact-sn-failed
+			sourceColumn: Rules_Failed
+
+		column Score_Pct
+			dataType: double
+			formatString: 0.0\%
+			lineageTag: fact-sn-pct
+			sourceColumn: Score_Pct
+
+		column Delta_Score_Pct
+			dataType: double
+			formatString: +0.0\%;-0.0\%;0.0\%
+			lineageTag: fact-sn-delta
+			sourceColumn: Delta_Score_Pct
+
+		column Trend
+			dataType: string
+			lineageTag: fact-sn-trend
+			sourceColumn: Trend
+
+		column RAG
+			dataType: string
+			lineageTag: fact-sn-rag
+			sourceColumn: RAG
+
+	/// =====================================================
+	/// MEASURES – all grouped in a hidden __Measures table
+	/// =====================================================
+
+	table __Measures
+		lineageTag: measures
+
+		/// ---- Core scoring ----
+
+		measure [Total Rules Applied] =
+			COUNTROWS( DVR_Fact_RuleResult )
+			lineageTag: m-total-rules
+
+		measure [Rules Passed] =
+			CALCULATE(
+			    COUNTROWS( DVR_Fact_RuleResult ),
+			    DVR_Fact_RuleResult[Result] = "PASS"
+			)
+			lineageTag: m-passed
+
+		measure [Rules Failed] =
+			CALCULATE(
+			    COUNTROWS( DVR_Fact_RuleResult ),
+			    DVR_Fact_RuleResult[Result] = "FAIL"
+			)
+			lineageTag: m-failed
+
+		measure [Rules Unresolved] =
+			CALCULATE(
+			    COUNTROWS( DVR_Fact_RuleResult ),
+			    DVR_Fact_RuleResult[Result] = "UNRESOLVED"
+			)
+			lineageTag: m-unresolved
+
+		measure [Rules Not Applicable] =
+			CALCULATE(
+			    COUNTROWS( DVR_Fact_RuleResult ),
+			    DVR_Fact_RuleResult[Result] = "NOT_APPLICABLE"
+			)
+			lineageTag: m-na
+
+		/// Exclude NOT_APPLICABLE from denominator so they don't drag score down
+		measure [Compliance %] =
+			VAR applicable = [Total Rules Applied] - [Rules Not Applicable]
+			RETURN
+			    IF(
+			        applicable = 0, BLANK(),
+			        DIVIDE( [Rules Passed], applicable )
+			    )
+			formatString: 0.0%
+			lineageTag: m-compliance-pct
+
+		measure [Failure Rate %] =
+			VAR applicable = [Total Rules Applied] - [Rules Not Applicable]
+			RETURN IF( applicable = 0, BLANK(), DIVIDE( [Rules Failed], applicable ) )
+			formatString: 0.0%
+			lineageTag: m-failure-pct
+
+		/// ---- File counts ----
+
+		measure [Total Files] =
+			DISTINCTCOUNT( DVR_Dim_File[Source_File] )
+			lineageTag: m-total-files
+
+		measure [Files GREEN] =
+			CALCULATE( [Total Files], DVR_Dim_File[RAG_Status] = "GREEN" )
+			lineageTag: m-green
+
+		measure [Files AMBER] =
+			CALCULATE( [Total Files], DVR_Dim_File[RAG_Status] = "AMBER" )
+			lineageTag: m-amber
+
+		measure [Files RED] =
+			CALCULATE( [Total Files], DVR_Dim_File[RAG_Status] = "RED" )
+			lineageTag: m-red
+
+		/// ---- Element counts ----
+
+		measure [Total Elements] =
+			DISTINCTCOUNT( DVR_Fact_RuleResult[ElementKey] )
+			lineageTag: m-total-elements
+
+		measure [Elements with Failures] =
+			CALCULATE(
+			    DISTINCTCOUNT( DVR_Fact_RuleResult[ElementKey] ),
+			    DVR_Fact_RuleResult[Result] = "FAIL"
+			)
+			lineageTag: m-elements-failing
+
+		measure [Elements Fully Compliant] =
+			[Total Elements] - [Elements with Failures]
+			lineageTag: m-elements-clean
+
+		/// ---- Snapshot / trend ----
+
+		measure [Latest Snapshot Score] =
+			CALCULATE(
+			    AVERAGE( DVR_Fact_Snapshot_Weekly[Score_Pct] ),
+			    DVR_Fact_Snapshot_Weekly[Snapshot_YearWeek] =
+			        CALCULATE(
+			            MAX( DVR_Fact_Snapshot_Weekly[Snapshot_YearWeek] ),
+			            ALL( DVR_Fact_Snapshot_Weekly )
+			        )
+			)
+			formatString: 0.0%
+			lineageTag: m-latest-snap
+
+		measure [Prior Snapshot Score] =
+			VAR latestWeek =
+			    CALCULATE(
+			        MAX( DVR_Fact_Snapshot_Weekly[Snapshot_YearWeek] ),
+			        ALL( DVR_Fact_Snapshot_Weekly )
+			    )
+			VAR priorWeeks =
+			    CALCULATETABLE(
+			        VALUES( DVR_Fact_Snapshot_Weekly[Snapshot_YearWeek] ),
+			        DVR_Fact_Snapshot_Weekly[Snapshot_YearWeek] < latestWeek,
+			        ALL( DVR_Fact_Snapshot_Weekly )
+			    )
+			VAR priorWeek = MAXX( priorWeeks, DVR_Fact_Snapshot_Weekly[Snapshot_YearWeek] )
+			RETURN
+			    CALCULATE(
+			        AVERAGE( DVR_Fact_Snapshot_Weekly[Score_Pct] ),
+			        DVR_Fact_Snapshot_Weekly[Snapshot_YearWeek] = priorWeek
+			    )
+			formatString: 0.0%
+			lineageTag: m-prior-snap
+
+		measure [WoW Delta %] =
+			[Latest Snapshot Score] - [Prior Snapshot Score]
+			formatString: +0.0%;-0.0%;0.0%
+			lineageTag: m-wow-delta
+
+		/// ---- RAG badge (for card visuals) ----
+
+		measure [RAG Badge] =
+			VAR pct = [Compliance %]
+			RETURN
+			    IF( pct >= 0.95, "🟢 GREEN",
+			        IF( pct >= 0.75, "🟡 AMBER", "🔴 RED" )
+			    )
+			lineageTag: m-rag-badge
+
+		/// ---- Scoring by category ----
+
+		measure [Spatial Compliance %] =
+			CALCULATE( [Compliance %], DVR_Dim_Rule[Category] = "SPATIAL" )
+			formatString: 0.0%
+			lineageTag: m-spatial-pct
+
+		measure [Pset Compliance %] =
+			CALCULATE( [Compliance %], DVR_Dim_Rule[Category] = "PSET" )
+			formatString: 0.0%
+			lineageTag: m-pset-pct
+
+		measure [Catalogue Compliance %] =
+			CALCULATE( [Compliance %], DVR_Dim_Rule[Category] = "CATALOGUE" )
+			formatString: 0.0%
+			lineageTag: m-cat-pct
+
+		/// ---- Most common failure (for insight cards) ----
+
+		measure [Top Failing Rule] =
+			TOPN(
+			    1,
+			    ADDCOLUMNS(
+			        VALUES( DVR_Dim_Rule[RuleName] ),
+			        "@fails", CALCULATE( [Rules Failed] )
+			    ),
+			    [@fails], DESC
+			)
+			lineageTag: m-top-rule
+
+		/// ---- Criticality score (for risk-based prioritisation) ----
+		/// CRITICAL failure = 3 pts, HARD = 2 pts, SOFT = 1 pt
+
+		measure [Weighted Risk Score] =
+			SUMX(
+			    FILTER(
+			        DVR_Fact_RuleResult,
+			        DVR_Fact_RuleResult[Result] = "FAIL"
+			    ),
+			    SWITCH(
+			        RELATED( DVR_Dim_Rule[Severity] ),
+			        "CRITICAL", 3,
+			        "HARD",     2,
+			        "SOFT",     1,
+			        0
+			    )
+			)
+			formatString: #,##0
+			lineageTag: m-risk-score
+
+	/// =====================================================
+	/// RELATIONSHIPS
+	/// =====================================================
+
+	relationship fact-result-to-dim-rule
+		fromTable: DVR_Fact_RuleResult
+		fromColumn: RuleId
+		toTable: DVR_Dim_Rule
+		toColumn: RuleId
+
+	relationship fact-result-to-dim-element
+		fromTable: DVR_Fact_RuleResult
+		fromColumn: ElementKey
+		toTable: DVR_Dim_Element
+		toColumn: ElementKey
+
+	relationship fact-result-to-dim-file
+		fromTable: DVR_Fact_RuleResult
+		fromColumn: Source_File
+		toTable: DVR_Dim_File
+		toColumn: Source_File
+
+	relationship fact-score-to-dim-file
+		fromTable: DVR_Fact_FileScore
+		fromColumn: Source_File
+		toTable: DVR_Dim_File
+		toColumn: Source_File
+		crossFilteringBehavior: bothDirections
+
+	relationship fact-snap-to-dim-file
+		fromTable: DVR_Fact_Snapshot_Weekly
+		fromColumn: Source_File
+		toTable: DVR_Dim_File
+		toColumn: Source_File
+
+	relationship dim-element-to-dim-file
+		fromTable: DVR_Dim_Element
+		fromColumn: Source_File
+		toTable: DVR_Dim_File
+		toColumn: Source_File
+
+	/// =====================================================
+	/// DATA SOURCE  — update these to your Fabric Lakehouse
+	/// =====================================================
+
+	dataSource DVR_Lakehouse
+		type: structured
+		connectionString: Data Source=powerbi://api.powerbi.com/v1.0/myorg/IFC_DVR_Report
+		credential
+			authenticationKind: ServicePrincipal

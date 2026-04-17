@@ -1,0 +1,232 @@
+{
+  "id": "ifc-dvr-report",
+  "resourcePackages": [],
+  "sections": [
+    {
+      "id": "pg-exec",
+      "name": "Executive Overview",
+      "displayName": "📊 Executive Overview",
+      "displayOption": 0,
+      "height": 720,
+      "width": 1280,
+      "visualContainers": [
+        {
+          "id": "vc-title",
+          "x": 20, "y": 10, "z": 1, "width": 1240, "height": 60,
+          "config": "{\"name\":\"vc-title\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":1,\"height\":60,\"width\":1240}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"IFC Data Validation Report\",\"textRunStyle\":{\"fontSizeAuto\":false,\"fontSize\":\"20\",\"bold\":true,\"color\":{\"solid\":{\"color\":\"#1B3A6B\"}}}}]}]}}]}}}"
+        },
+        {
+          "id": "vc-card-compliance",
+          "x": 20, "y": 90, "z": 2, "width": 230, "height": 120,
+          "config": "{\"name\":\"vc-card-compliance\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":90,\"z\":2,\"height\":120,\"width\":230}}],\"singleVisual\":{\"visualType\":\"card\",\"drillFilterOtherVisuals\":true,\"prototypeQuery\":{\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Compliance %\"},\"Name\":\"Compliance %\"}]},\"title\":{\"show\":true,\"text\":\"Overall Compliance\"},\"vcObjects\":{\"title\":[{\"properties\":{\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Overall Compliance'\"}}},\"bold\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}"
+        },
+        {
+          "id": "vc-card-files",
+          "x": 270, "y": 90, "z": 2, "width": 230, "height": 120,
+          "config": "{\"name\":\"vc-card-files\",\"layouts\":[{\"id\":0,\"position\":{\"x\":270,\"y\":90,\"z\":2,\"height\":120,\"width\":230}}],\"singleVisual\":{\"visualType\":\"card\",\"prototypeQuery\":{\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Total Files\"},\"Name\":\"Total Files\"}]},\"title\":{\"show\":true,\"text\":\"Files Assessed\"}}}"
+        },
+        {
+          "id": "vc-card-elements",
+          "x": 520, "y": 90, "z": 2, "width": 230, "height": 120,
+          "config": "{\"name\":\"vc-card-elements\",\"layouts\":[{\"id\":0,\"position\":{\"x\":520,\"y\":90,\"z\":2,\"height\":120,\"width\":230}}],\"singleVisual\":{\"visualType\":\"card\",\"prototypeQuery\":{\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Total Elements\"},\"Name\":\"Total Elements\"}]},\"title\":{\"show\":true,\"text\":\"Total Elements\"}}}"
+        },
+        {
+          "id": "vc-card-failures",
+          "x": 770, "y": 90, "z": 2, "width": 230, "height": 120,
+          "config": "{\"name\":\"vc-card-failures\",\"layouts\":[{\"id\":0,\"position\":{\"x\":770,\"y\":90,\"z\":2,\"height\":120,\"width\":230}}],\"singleVisual\":{\"visualType\":\"card\",\"prototypeQuery\":{\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Rules Failed\"},\"Name\":\"Rules Failed\"}]},\"title\":{\"show\":true,\"text\":\"Total Rule Failures\"}}}"
+        },
+        {
+          "id": "vc-card-risk",
+          "x": 1020, "y": 90, "z": 2, "width": 230, "height": 120,
+          "config": "{\"name\":\"vc-card-risk\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1020,\"y\":90,\"z\":2,\"height\":120,\"width\":230}}],\"singleVisual\":{\"visualType\":\"card\",\"prototypeQuery\":{\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Weighted Risk Score\"},\"Name\":\"Weighted Risk Score\"}]},\"title\":{\"show\":true,\"text\":\"Risk Score\"}}}"
+        },
+        {
+          "id": "vc-bar-files",
+          "x": 20, "y": 230, "z": 3, "width": 590, "height": 300,
+          "config": "{\"name\":\"vc-bar-files\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":230,\"z\":3,\"height\":300,\"width\":590}}],\"singleVisual\":{\"visualType\":\"barChart\",\"drillFilterOtherVisuals\":true,\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_File\"}},\"Property\":\"Source_File\"},\"Name\":\"Source_File\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Compliance %\"},\"Name\":\"Compliance %\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Compliance %\"}}}]},\"title\":{\"show\":true,\"text\":\"Compliance % by File\"},\"vcObjects\":{\"dataColors\":[{\"properties\":{\"fill\":{\"expr\":{\"ConditionalFormatting\":{\"Default\":{\"StaticValue\":\"#4472C4\"}}}}}]}]}}"
+        },
+        {
+          "id": "vc-donut-rag",
+          "x": 630, "y": 230, "z": 3, "width": 300, "height": 300,
+          "config": "{\"name\":\"vc-donut-rag\",\"layouts\":[{\"id\":0,\"position\":{\"x\":630,\"y\":230,\"z\":3,\"height\":300,\"width\":300}}],\"singleVisual\":{\"visualType\":\"donutChart\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_File\"}},\"Property\":\"RAG_Status\"},\"Name\":\"RAG_Status\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Total Files\"},\"Name\":\"Total Files\"}]},\"title\":{\"show\":true,\"text\":\"Files by RAG Status\"},\"vcObjects\":{\"dataColors\":[{\"properties\":{\"fill\":{\"solid\":{\"color\":\"#70AD47\"}}}},{\"properties\":{\"fill\":{\"solid\":{\"color\":\"#FFC000\"}}}},{\"properties\":{\"fill\":{\"solid\":{\"color\":\"#FF0000\"}}}}]}}}"
+        },
+        {
+          "id": "vc-bar-category",
+          "x": 950, "y": 230, "z": 3, "width": 310, "height": 300,
+          "config": "{\"name\":\"vc-bar-category\",\"layouts\":[{\"id\":0,\"position\":{\"x\":950,\"y\":230,\"z\":3,\"height\":300,\"width\":310}}],\"singleVisual\":{\"visualType\":\"columnChart\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Category\"},\"Name\":\"Category\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Compliance %\"},\"Name\":\"Compliance %\"}]},\"title\":{\"show\":true,\"text\":\"Compliance by Category\"}}}"
+        },
+        {
+          "id": "vc-table-topfails",
+          "x": 20, "y": 550, "z": 4, "width": 1240, "height": 160,
+          "config": "{\"name\":\"vc-table-topfails\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":550,\"z\":4,\"height\":160,\"width\":1240}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"drillFilterOtherVisuals\":true,\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Category\"},\"Name\":\"Category\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Severity\"},\"Name\":\"Severity\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"RuleName\"},\"Name\":\"Rule Name\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Rules Failed\"},\"Name\":\"Failures\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Compliance %\"},\"Name\":\"Compliance %\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Remediation\"},\"Name\":\"Remediation\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Rules Failed\"}}}]},\"title\":{\"show\":true,\"text\":\"Top Failing Rules (click to filter)\"}}}"
+        }
+      ]
+    },
+    {
+      "id": "pg-file",
+      "name": "File Scorecard",
+      "displayName": "📁 File Scorecard",
+      "displayOption": 0,
+      "height": 720,
+      "width": 1280,
+      "visualContainers": [
+        {
+          "id": "vc-slicer-file",
+          "x": 20, "y": 10, "z": 1, "width": 400, "height": 50,
+          "config": "{\"name\":\"vc-slicer-file\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":1,\"height\":50,\"width\":400}}],\"singleVisual\":{\"visualType\":\"slicer\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_File\"}},\"Property\":\"Source_File\"},\"Name\":\"Source_File\"}]},\"title\":{\"show\":true,\"text\":\"Select File\"}}}"
+        },
+        {
+          "id": "vc-slicer-category",
+          "x": 440, "y": 10, "z": 1, "width": 300, "height": 50,
+          "config": "{\"name\":\"vc-slicer-category\",\"layouts\":[{\"id\":0,\"position\":{\"x\":440,\"y\":10,\"z\":1,\"height\":50,\"width\":300}}],\"singleVisual\":{\"visualType\":\"slicer\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Category\"},\"Name\":\"Category\"}]},\"title\":{\"show\":true,\"text\":\"Rule Category\"}}}"
+        },
+        {
+          "id": "vc-matrix-heatmap",
+          "x": 20, "y": 80, "z": 2, "width": 1240, "height": 360,
+          "config": "{\"name\":\"vc-matrix-heatmap\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":80,\"z\":2,\"height\":360,\"width\":1240}}],\"singleVisual\":{\"visualType\":\"matrix\",\"drillFilterOtherVisuals\":true,\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_File\"}},\"Property\":\"Source_File\"},\"Name\":\"Source_File\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Category\"},\"Name\":\"Category\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"RuleName\"},\"Name\":\"Rule Name\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Compliance %\"},\"Name\":\"Compliance %\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Rules Failed\"},\"Name\":\"Failures\"}]},\"title\":{\"show\":true,\"text\":\"Rule Compliance Heatmap — File × Rule\"}}}"
+        },
+        {
+          "id": "vc-bar-file-rule",
+          "x": 20, "y": 460, "z": 3, "width": 620, "height": 250,
+          "config": "{\"name\":\"vc-bar-file-rule\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":460,\"z\":3,\"height\":250,\"width\":620}}],\"singleVisual\":{\"visualType\":\"barChart\",\"drillFilterOtherVisuals\":true,\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"RuleName\"},\"Name\":\"Rule Name\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Rules Failed\"},\"Name\":\"Failures\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Rules Failed\"}}}]},\"title\":{\"show\":true,\"text\":\"Failure Count by Rule (selected file)\"}}}"
+        },
+        {
+          "id": "vc-gauge-spatial",
+          "x": 660, "y": 460, "z": 3, "width": 200, "height": 120,
+          "config": "{\"name\":\"vc-gauge-spatial\",\"layouts\":[{\"id\":0,\"position\":{\"x\":660,\"y\":460,\"z\":3,\"height\":120,\"width\":200}}],\"singleVisual\":{\"visualType\":\"gauge\",\"prototypeQuery\":{\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Spatial Compliance %\"},\"Name\":\"Spatial\"}]},\"title\":{\"show\":true,\"text\":\"Spatial\"}}}"
+        },
+        {
+          "id": "vc-gauge-pset",
+          "x": 870, "y": 460, "z": 3, "width": 200, "height": 120,
+          "config": "{\"name\":\"vc-gauge-pset\",\"layouts\":[{\"id\":0,\"position\":{\"x\":870,\"y\":460,\"z\":3,\"height\":120,\"width\":200}}],\"singleVisual\":{\"visualType\":\"gauge\",\"prototypeQuery\":{\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Pset Compliance %\"},\"Name\":\"Pset\"}]},\"title\":{\"show\":true,\"text\":\"Pset Completeness\"}}}"
+        },
+        {
+          "id": "vc-gauge-cat",
+          "x": 1080, "y": 460, "z": 3, "width": 200, "height": 120,
+          "config": "{\"name\":\"vc-gauge-cat\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1080,\"y\":460,\"z\":3,\"height\":120,\"width\":200}}],\"singleVisual\":{\"visualType\":\"gauge\",\"prototypeQuery\":{\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Catalogue Compliance %\"},\"Name\":\"Catalogue\"}]},\"title\":{\"show\":true,\"text\":\"Catalogue Compliance\"}}}"
+        }
+      ]
+    },
+    {
+      "id": "pg-cad",
+      "name": "CAD User Drilldown",
+      "displayName": "🔧 CAD User Drilldown",
+      "displayOption": 0,
+      "height": 720,
+      "width": 1280,
+      "visualContainers": [
+        {
+          "id": "vc-slicer-cad-file",
+          "x": 20, "y": 10, "z": 1, "width": 360, "height": 50,
+          "config": "{\"name\":\"vc-slicer-cad-file\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":1,\"height\":50,\"width\":360}}],\"singleVisual\":{\"visualType\":\"slicer\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_File\"}},\"Property\":\"Source_File\"},\"Name\":\"Source_File\"}]},\"title\":{\"show\":true,\"text\":\"File\"}}}"
+        },
+        {
+          "id": "vc-slicer-cad-class",
+          "x": 400, "y": 10, "z": 1, "width": 280, "height": 50,
+          "config": "{\"name\":\"vc-slicer-cad-class\",\"layouts\":[{\"id\":0,\"position\":{\"x\":400,\"y\":10,\"z\":1,\"height\":50,\"width\":280}}],\"singleVisual\":{\"visualType\":\"slicer\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Element\"}},\"Property\":\"Class\"},\"Name\":\"Class\"}]},\"title\":{\"show\":true,\"text\":\"IFC Class\"}}}"
+        },
+        {
+          "id": "vc-slicer-cad-result",
+          "x": 700, "y": 10, "z": 1, "width": 200, "height": 50,
+          "config": "{\"name\":\"vc-slicer-cad-result\",\"layouts\":[{\"id\":0,\"position\":{\"x\":700,\"y\":10,\"z\":1,\"height\":50,\"width\":200}}],\"singleVisual\":{\"visualType\":\"slicer\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_RuleResult\"}},\"Property\":\"Result\"},\"Name\":\"Result\"}]},\"title\":{\"show\":true,\"text\":\"Result\"}}}"
+        },
+        {
+          "id": "vc-slicer-cad-severity",
+          "x": 920, "y": 10, "z": 1, "width": 200, "height": 50,
+          "config": "{\"name\":\"vc-slicer-cad-severity\",\"layouts\":[{\"id\":0,\"position\":{\"x\":920,\"y\":10,\"z\":1,\"height\":50,\"width\":200}}],\"singleVisual\":{\"visualType\":\"slicer\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Severity\"},\"Name\":\"Severity\"}]},\"title\":{\"show\":true,\"text\":\"Severity\"}}}"
+        },
+        {
+          "id": "vc-table-element-failures",
+          "x": 20, "y": 80, "z": 2, "width": 1240, "height": 400,
+          "config": "{\"name\":\"vc-table-element-failures\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":80,\"z\":2,\"height\":400,\"width\":1240}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"drillFilterOtherVisuals\":true,\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_File\"}},\"Property\":\"Source_File\"},\"Name\":\"File\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Element\"}},\"Property\":\"Element_Name\"},\"Name\":\"Element Name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Element\"}},\"Property\":\"Class\"},\"Name\":\"IFC Class\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Element\"}},\"Property\":\"StoreyName\"},\"Name\":\"Storey\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Category\"},\"Name\":\"Category\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Severity\"},\"Name\":\"Severity\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"RuleName\"},\"Name\":\"Rule\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_RuleResult\"}},\"Property\":\"Result\"},\"Name\":\"Result\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_RuleResult\"}},\"Property\":\"ActualValue\"},\"Name\":\"Actual Value\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_RuleResult\"}},\"Property\":\"ExpectedValue\"},\"Name\":\"Expected Value\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Remediation\"},\"Name\":\"Remediation\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_RuleResult\"}},\"Property\":\"Details\"},\"Name\":\"Details\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Element\"}},\"Property\":\"GlobalId\"},\"Name\":\"GlobalId\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Element\"}},\"Property\":\"X\"},\"Name\":\"X\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Element\"}},\"Property\":\"Y\"},\"Name\":\"Y\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Element\"}},\"Property\":\"Z\"},\"Name\":\"Z\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Severity_Sort\"}}}]},\"title\":{\"show\":true,\"text\":\"Element-Level Failures — drill down, export for BIM authoring\"}}}"
+        },
+        {
+          "id": "vc-bar-cad-class",
+          "x": 20, "y": 500, "z": 3, "width": 620, "height": 200,
+          "config": "{\"name\":\"vc-bar-cad-class\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":500,\"z\":3,\"height\":200,\"width\":620}}],\"singleVisual\":{\"visualType\":\"barChart\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Element\"}},\"Property\":\"Class\"},\"Name\":\"Class\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Elements with Failures\"},\"Name\":\"Elements with Failures\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Elements with Failures\"}}}]},\"title\":{\"show\":true,\"text\":\"Failing Elements by IFC Class\"}}}"
+        },
+        {
+          "id": "vc-bar-cad-storey",
+          "x": 660, "y": 500, "z": 3, "width": 600, "height": 200,
+          "config": "{\"name\":\"vc-bar-cad-storey\",\"layouts\":[{\"id\":0,\"position\":{\"x\":660,\"y\":500,\"z\":3,\"height\":200,\"width\":600}}],\"singleVisual\":{\"visualType\":\"barChart\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Element\"}},\"Property\":\"StoreyName\"},\"Name\":\"Storey\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Weighted Risk Score\"},\"Name\":\"Risk Score\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Weighted Risk Score\"}}}]},\"title\":{\"show\":true,\"text\":\"Risk Score by Storey/Level\"}}}"
+        }
+      ]
+    },
+    {
+      "id": "pg-rule",
+      "name": "Rule Explorer",
+      "displayName": "📋 Rule Explorer",
+      "displayOption": 0,
+      "height": 720,
+      "width": 1280,
+      "visualContainers": [
+        {
+          "id": "vc-slicer-re-cat",
+          "x": 20, "y": 10, "z": 1, "width": 260, "height": 50,
+          "config": "{\"name\":\"vc-slicer-re-cat\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":1,\"height\":50,\"width\":260}}],\"singleVisual\":{\"visualType\":\"slicer\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Category\"},\"Name\":\"Category\"}]},\"title\":{\"show\":true,\"text\":\"Category\"}}}"
+        },
+        {
+          "id": "vc-slicer-re-sev",
+          "x": 300, "y": 10, "z": 1, "width": 260, "height": 50,
+          "config": "{\"name\":\"vc-slicer-re-sev\",\"layouts\":[{\"id\":0,\"position\":{\"x\":300,\"y\":10,\"z\":1,\"height\":50,\"width\":260}}],\"singleVisual\":{\"visualType\":\"slicer\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Severity\"},\"Name\":\"Severity\"}]},\"title\":{\"show\":true,\"text\":\"Severity\"}}}"
+        },
+        {
+          "id": "vc-bar-re-rules",
+          "x": 20, "y": 80, "z": 2, "width": 820, "height": 380,
+          "config": "{\"name\":\"vc-bar-re-rules\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":80,\"z\":2,\"height\":380,\"width\":820}}],\"singleVisual\":{\"visualType\":\"barChart\",\"drillFilterOtherVisuals\":true,\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"RuleName\"},\"Name\":\"Rule Name\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Rules Failed\"},\"Name\":\"Failures\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Compliance %\"},\"Name\":\"Compliance %\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Rules Failed\"}}}]},\"title\":{\"show\":true,\"text\":\"Failures per Rule\"}}}"
+        },
+        {
+          "id": "vc-rule-detail",
+          "x": 860, "y": 80, "z": 2, "width": 400, "height": 380,
+          "config": "{\"name\":\"vc-rule-detail\",\"layouts\":[{\"id\":0,\"position\":{\"x\":860,\"y\":80,\"z\":2,\"height\":380,\"width\":400}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"RuleId\"},\"Name\":\"Rule ID\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"RuleName\"},\"Name\":\"Rule Name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Description\"},\"Name\":\"Description\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Expected\"},\"Name\":\"Expected\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_Rule\"}},\"Property\":\"Remediation\"},\"Name\":\"Remediation\"}]},\"title\":{\"show\":true,\"text\":\"Rule Reference Card\"}}}"
+        },
+        {
+          "id": "vc-waterfall-cat",
+          "x": 20, "y": 480, "z": 3, "width": 820, "height": 220,
+          "config": "{\"name\":\"vc-waterfall-cat\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":480,\"z\":3,\"height\":220,\"width\":820}}],\"singleVisual\":{\"visualType\":\"barChart\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_File\"}},\"Property\":\"Source_File\"},\"Name\":\"File\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Compliance %\"},\"Name\":\"Compliance %\"}]},\"title\":{\"show\":true,\"text\":\"Rule compliance by file (filtered to selected rule)\"}}}"
+        },
+        {
+          "id": "vc-kpi-failing-elements",
+          "x": 860, "y": 480, "z": 3, "width": 400, "height": 220,
+          "config": "{\"name\":\"vc-kpi-failing-elements\",\"layouts\":[{\"id\":0,\"position\":{\"x\":860,\"y\":480,\"z\":3,\"height\":220,\"width\":400}}],\"singleVisual\":{\"visualType\":\"card\",\"prototypeQuery\":{\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"Elements with Failures\"},\"Name\":\"Elements with Failures\"}]},\"title\":{\"show\":true,\"text\":\"Elements affected (selected rule)\"}}}"
+        }
+      ]
+    },
+    {
+      "id": "pg-trend",
+      "name": "Trend & Progress",
+      "displayName": "📈 Trend & Progress",
+      "displayOption": 0,
+      "height": 720,
+      "width": 1280,
+      "visualContainers": [
+        {
+          "id": "vc-slicer-tr-file",
+          "x": 20, "y": 10, "z": 1, "width": 400, "height": 50,
+          "config": "{\"name\":\"vc-slicer-tr-file\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":10,\"z\":1,\"height\":50,\"width\":400}}],\"singleVisual\":{\"visualType\":\"slicer\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_File\"}},\"Property\":\"Source_File\"},\"Name\":\"Source_File\"}]},\"title\":{\"show\":true,\"text\":\"Filter File\"}}}"
+        },
+        {
+          "id": "vc-slicer-tr-cat",
+          "x": 440, "y": 10, "z": 1, "width": 280, "height": 50,
+          "config": "{\"name\":\"vc-slicer-tr-cat\",\"layouts\":[{\"id\":0,\"position\":{\"x\":440,\"y\":10,\"z\":1,\"height\":50,\"width\":280}}],\"singleVisual\":{\"visualType\":\"slicer\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_Snapshot_Weekly\"}},\"Property\":\"Category\"},\"Name\":\"Category\"}]},\"title\":{\"show\":true,\"text\":\"Category\"}}}"
+        },
+        {
+          "id": "vc-line-trend",
+          "x": 20, "y": 80, "z": 2, "width": 1240, "height": 320,
+          "config": "{\"name\":\"vc-line-trend\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":80,\"z\":2,\"height\":320,\"width\":1240}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"drillFilterOtherVisuals\":true,\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_Snapshot_Weekly\"}},\"Property\":\"Snapshot_YearWeek\"},\"Name\":\"Week\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_File\"}},\"Property\":\"Source_File\"},\"Name\":\"File\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_Snapshot_Weekly\"}},\"Property\":\"Score_Pct\"},\"Name\":\"Score %\"}]},\"title\":{\"show\":true,\"text\":\"Weekly Compliance Score over Time (per File)\"}}}"
+        },
+        {
+          "id": "vc-table-trend-movers",
+          "x": 20, "y": 420, "z": 3, "width": 620, "height": 280,
+          "config": "{\"name\":\"vc-table-trend-movers\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20,\"y\":420,\"z\":3,\"height\":280,\"width\":620}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_File\"}},\"Property\":\"Source_File\"},\"Name\":\"File\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_Snapshot_Weekly\"}},\"Property\":\"Score_Pct\"},\"Name\":\"Latest Score\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_Snapshot_Weekly\"}},\"Property\":\"Delta_Score_Pct\"},\"Name\":\"WoW Δ\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_Snapshot_Weekly\"}},\"Property\":\"Trend\"},\"Name\":\"Trend\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_Snapshot_Weekly\"}},\"Property\":\"RAG\"},\"Name\":\"RAG\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_Snapshot_Weekly\"}},\"Property\":\"Delta_Score_Pct\"}}}]},\"title\":{\"show\":true,\"text\":\"Biggest Movers (latest week)\"}}}"
+        },
+        {
+          "id": "vc-bar-trend-stagnant",
+          "x": 660, "y": 420, "z": 3, "width": 600, "height": 280,
+          "config": "{\"name\":\"vc-bar-trend-stagnant\",\"layouts\":[{\"id\":0,\"position\":{\"x\":660,\"y\":420,\"z\":3,\"height\":280,\"width\":600}}],\"singleVisual\":{\"visualType\":\"barChart\",\"prototypeQuery\":{\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Dim_File\"}},\"Property\":\"Source_File\"},\"Name\":\"File\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"DVR_Fact_Snapshot_Weekly\"}},\"Property\":\"Trend\"},\"Name\":\"Trend\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"__Measures\"}},\"Property\":\"WoW Delta %\"},\"Name\":\"WoW Δ Score\"}]},\"title\":{\"show\":true,\"text\":\"WoW Score Delta by File — stagnant or declining files highlighted\"}}}"
+        }
+      ]
+    }
+  ],
+  "config": "{\"version\":\"5.55\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU06\",\"version\":\"5.55\",\"type\":2}}}"
+}
